@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blowing Rock Family Arrivals</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#ffffff; --ink:#26303b; --muted:#6b7785;
+    --line:#e4ded2; --accent:#2f6f4f; --accent-soft:#e8f0ea;
+    --blue:#2f5d8a; --red:#b4452f; --amber:#b9842f;
+    --shadow:0 1px 3px rgba(40,40,40,.08),0 6px 20px rgba(40,40,40,.06);
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.45;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 80px}
+  header.hero{text-align:center;padding:22px 14px 10px}
+  header.hero .mtn{font-size:30px}
+  header.hero h1{margin:.2em 0 .1em;font-size:1.5rem;font-weight:700}
+  header.hero p{margin:.2em 0;color:var(--muted);font-size:.95rem}
+  .pill{display:inline-block;background:var(--accent-soft);color:var(--accent);
+    border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:600;margin-top:6px}
+  .tabs{display:flex;gap:6px;background:#ece7dc;border-radius:12px;padding:5px;margin:18px 0}
+  .tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;
+    font-size:.95rem;font-weight:600;color:var(--muted);cursor:pointer}
+  .tabs button.active{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+  label{display:block;font-size:.83rem;font-weight:600;color:var(--muted);margin:12px 0 4px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);
+    border-radius:10px;font-size:1rem;background:#fdfcf9;color:var(--ink);font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  .row{display:flex;gap:10px}.row>div{flex:1}
+  .btn{display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:10px;
+    padding:13px 16px;font-size:1rem;font-weight:600;cursor:pointer;background:var(--accent);color:#fff;width:100%}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);width:auto;padding:7px 12px;font-size:.85rem}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .seg label{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:13px;
+    border:1px solid var(--line);border-radius:10px;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer}
+  .seg input{display:none}
+  .seg label.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .ride-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .ride-opts label{display:flex;align-items:center;gap:8px;margin:0;padding:11px 12px;
+    border:1px solid var(--line);border-radius:10px;font-size:.88rem;font-weight:500;color:var(--ink);cursor:pointer}
+  .ride-opts input{width:auto}
+  .ride-opts label.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .daybtns{display:flex;gap:8px;margin-top:6px}
+  .daybtns button{flex:1;border:1px solid var(--line);background:#fdfcf9;border-radius:10px;
+    padding:9px;font-weight:600;font-size:.9rem;cursor:pointer;color:var(--ink)}
+  .daybtns button.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .muted{color:var(--muted)}.small{font-size:.82rem}
+  .badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.74rem;font-weight:600}
+  .b-car{background:#e8f0ea;color:var(--accent)}
+  .b-need{background:#fbeee9;color:var(--red)}
+  .b-offer{background:#eaf1f7;color:var(--blue)}
+  .b-mode{background:#f1ede4;color:var(--amber)}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .stat{flex:1;min-width:108px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+  .stat .n{font-size:1.5rem;font-weight:700}.stat .l{font-size:.74rem;color:var(--muted)}
+  .window-head{display:flex;align-items:center;gap:10px;margin:4px 2px 8px;flex-wrap:wrap}
+  .window-head .t{font-weight:700;font-size:1.02rem}
+  .window-head .net{font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:999px}
+  .net.ok{background:#e8f0ea;color:var(--accent)} .net.short{background:#fbeee9;color:var(--red)}
+  .pers{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+  .pers:first-child{border-top:0}
+  .ptime{min-width:78px;text-align:center}
+  .ptime .hh{font-size:1.1rem;font-weight:700;line-height:1.1}
+  .ptime .dd{font-size:.68rem;color:var(--muted)}
+  .pmain{flex:1;min-width:0}
+  .pmain .nm{font-weight:700}
+  .pmain .meta{font-size:.85rem;color:var(--muted)}
+  .pmain .tags{margin-top:5px;display:flex;gap:6px;flex-wrap:wrap}
+  .pdel{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:2px 6px}
+  .empty{text-align:center;color:var(--muted);padding:30px 10px}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+  .hide{display:none}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;
+    padding:11px 18px;border-radius:10px;font-size:.9rem;box-shadow:var(--shadow);opacity:0;
+    pointer-events:none;transition:opacity .25s;z-index:50;max-width:90%}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="mtn">🏔️</div>
+    <h1>Blowing Rock Family Vacation</h1>
+    <p>Who's arriving when · Aug 14–15</p>
+    <span class="pill">Add yourself so we can plan rides &amp; carpools</span>
+  </header>
+
+  <div class="tabs">
+    <button id="tab-add" class="active" onclick="showTab('add')">➕ Add me</button>
+    <button id="tab-list" onclick="showTab('list')">👨‍👩‍👧‍👦 Everyone</button>
+  </div>
+
+  <!-- ADD -->
+  <section id="view-add">
+    <div class="card">
+      <label>Your name</label>
+      <input id="f-name" placeholder="e.g. Aunt Carol &amp; Tom" />
+      <label>How many in your group</label>
+      <input id="f-party" type="number" min="1" value="1" />
+
+      <label>How are you getting here?</label>
+      <div class="seg" id="modeSeg">
+        <label class="sel"><input type="radio" name="mode" value="fly" checked /> ✈️ Flying</label>
+        <label><input type="radio" name="mode" value="drive" /> 🚗 Driving</label>
+      </div>
+
+      <!-- FLY fields -->
+      <div id="flyFields">
+        <label>Arriving at airport</label>
+        <select id="f-airport">
+          <option value="CLT">Charlotte (CLT)</option>
+          <option value="AVL">Asheville (AVL)</option>
+          <option value="GSP">Greenville (GSP)</option>
+          <option value="GSO">Greensboro (GSO)</option>
+        </select>
+        <label>Airline &amp; flight # (optional)</label>
+        <div class="row">
+          <div><input id="f-airline" placeholder="Airline (e.g. Delta)" /></div>
+          <div><input id="f-flight" placeholder="Flight # (e.g. DL1234)" /></div>
+        </div>
+      </div>
+
+      <!-- DRIVE fields -->
+      <div id="driveFields" class="hide">
+        <label>Driving from (optional)</label>
+        <input id="f-from" placeholder="e.g. Atlanta, GA" />
+      </div>
+
+      <label id="dateLbl">Arrival date</label>
+      <input id="f-date" type="date" value="2026-08-15" />
+      <div class="daybtns" id="dayBtns">
+        <button type="button" data-d="2026-08-14">Fri · Aug 14</button>
+        <button type="button" data-d="2026-08-15" class="sel">Sat · Aug 15</button>
+      </div>
+
+      <label id="timeLbl">Arrival time <span class="muted small">(your best estimate is fine)</span></label>
+      <input id="f-time" type="time" />
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:1.02rem">🚗 Rides to the house</h3>
+      <p class="muted small" style="margin:0 0 6px">It's ~2 hrs from Charlotte. Let's see who can carry whom.</p>
+      <div class="ride-opts" id="rideOpts">
+        <label><input type="radio" name="ride" value="has_rental" /> 🚗 I'll have a car</label>
+        <label><input type="radio" name="ride" value="offering_ride" /> 🤝 I can give rides</label>
+        <label><input type="radio" name="ride" value="needs_ride" /> 🙋 I need a ride</label>
+        <label><input type="radio" name="ride" value="undecided" checked /> 🤔 Not sure yet</label>
+      </div>
+      <div class="row" id="seatsRow" style="display:none">
+        <div>
+          <label>Open seats I can offer</label>
+          <input id="f-seats" type="number" min="0" value="0" />
+        </div>
+        <div>
+          <label>Bags (rough count)</label>
+          <input id="f-bags" type="number" min="0" value="0" />
+        </div>
+      </div>
+      <label>Notes (optional)</label>
+      <textarea id="f-notes" rows="2" placeholder="e.g. 'happy to wait for a 2nd group' or 'have a car seat'"></textarea>
+    </div>
+
+    <button class="btn" id="saveBtn" onclick="saveEntry()">Save</button>
+  </section>
+
+  <!-- LIST -->
+  <section id="view-list" class="hide">
+    <div class="stats" id="stats"></div>
+    <div class="toolbar"><span class="small muted" id="updatedAt"></span></div>
+    <div id="list"></div>
+  </section>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const SUPABASE_URL = "https://vdvtrevhqalmjwhjhjug.supabase.co";
+const SUPABASE_KEY = "sb_publishable_LnlevWReed7K8cFk_f_Mxg_UywktQ5_";
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+let cache = [];
+
+const $ = (id)=>document.getElementById(id);
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2600); }
+function fmtHM(iso){ if(!iso) return null; const d=new Date(iso); if(isNaN(d)) return null;
+  return d.toLocaleString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"}); }
+function fmtDay(iso){ const d=new Date(iso);
+  return d.toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric"}); }
+function clock(t){ // "14:30" -> "2:30 PM"
+  if(!t) return ""; const m=t.match(/^(\d{1,2}):(\d{2})/); if(!m) return ""; let h=+m[1]; const ap=h>=12?"PM":"AM"; h=h%12||12; return `${h}:${m[2]} ${ap}`; }
+
+window.showTab=(t)=>{
+  $("tab-add").classList.toggle("active",t==="add");
+  $("tab-list").classList.toggle("active",t==="list");
+  $("view-add").classList.toggle("hide",t!=="add");
+  $("view-list").classList.toggle("hide",t!=="list");
+  if(t==="list") render();
+};
+
+// mode toggle
+$("modeSeg").addEventListener("change",()=>{
+  const m=$("modeSeg").querySelector("input:checked").value;
+  $("modeSeg").querySelectorAll("label").forEach(l=>l.classList.toggle("sel",l.querySelector("input").checked));
+  const driving=m==="drive";
+  $("flyFields").classList.toggle("hide",driving);
+  $("driveFields").classList.toggle("hide",!driving);
+  $("dateLbl").textContent = driving?"Arrival date (driving in)":"Arrival date";
+  $("timeLbl").innerHTML = driving?'Estimated arrival at the house <span class="muted small">(rough is fine)</span>':'Arrival time <span class="muted small">(your best estimate is fine)</span>';
+});
+
+// date quick buttons
+$("dayBtns").addEventListener("click",(e)=>{ const b=e.target.closest("button"); if(!b) return;
+  $("f-date").value=b.dataset.d; $("dayBtns").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
+$("f-date").addEventListener("change",()=>{ $("dayBtns").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x.dataset.d===$("f-date").value)); });
+
+// ride styling + seats
+const rideOpts=$("rideOpts");
+rideOpts.addEventListener("change",()=>{
+  const v=rideOpts.querySelector("input:checked").value;
+  rideOpts.querySelectorAll("label").forEach(l=>l.classList.toggle("sel",l.querySelector("input").checked));
+  $("seatsRow").style.display=(v==="offering_ride"||v==="has_rental")?"flex":"none";
+});
+
+window.saveEntry = async ()=>{
+  const name=$("f-name").value.trim();
+  const date=$("f-date").value;
+  const time=$("f-time").value;
+  const mode=$("modeSeg").querySelector("input:checked").value;
+  if(!name){ toast("Please add your name"); return; }
+  if(!date){ toast("Please pick your arrival date"); return; }
+  const ride=rideOpts.querySelector("input:checked").value;
+  // build a sortable Eastern timestamp from date + time (Aug = EDT -04:00)
+  const ts = time ? `${date}T${time}:00-04:00` : null;
+  const rec={
+    traveler_name:name, party_size:parseInt($("f-party").value)||1,
+    travel_mode:mode,
+    coming_from: mode==="drive" ? ($("f-from").value.trim()||null) : null,
+    airline: mode==="fly" ? ($("f-airline").value.trim()||null) : null,
+    flight_number: mode==="fly" ? ($("f-flight").value.trim().toUpperCase()||null) : null,
+    flight_date:date,
+    arrival_airport: mode==="fly" ? $("f-airport").value : "Driving in",
+    scheduled_arrival: ts, estimated_arrival: ts,
+    arrival_time_text: time ? clock(time) : null,
+    ride_plan:ride, seats_available:parseInt($("f-seats").value)||0,
+    luggage_count:parseInt($("f-bags").value)||0, notes:$("f-notes").value.trim()||null,
+  };
+  const btn=$("saveBtn"); btn.disabled=true; btn.textContent="Saving…";
+  const { error }=await sb.from("flights").insert(rec);
+  btn.disabled=false; btn.textContent="Save";
+  if(error){ toast("Save failed: "+error.message); return; }
+  ["f-name","f-airline","f-flight","f-from","f-notes"].forEach(i=>$(i).value="");
+  $("f-party").value=1; $("f-seats").value=0; $("f-bags").value=0; $("f-time").value="";
+  toast("Saved! 🎉");
+  showTab("list");
+};
+
+async function load(){ const { data, error }=await sb.from("flights").select("*"); if(error){ console.error(error); return; } cache=data||[]; render(); }
+sb.channel("flights-rt").on("postgres_changes",{event:"*",schema:"public",table:"flights"},load).subscribe();
+
+window.delEntry = async (id)=>{ if(!confirm("Remove this entry?")) return; const { error }=await sb.from("flights").delete().eq("id",id); if(error) toast("Couldn't remove: "+error.message); };
+
+function rideBadge(f){
+  if(f.ride_plan==="has_rental") return `<span class="badge b-car">🚗 Has a car${f.seats_available?` · ${f.seats_available} seats`:""}</span>`;
+  if(f.ride_plan==="offering_ride") return `<span class="badge b-offer">🤝 Can give rides${f.seats_available?` · ${f.seats_available} seats`:""}</span>`;
+  if(f.ride_plan==="needs_ride") return `<span class="badge b-need">🙋 Needs a ride</span>`;
+  return "";
+}
+function render(){
+  const listEl=$("list"), statsEl=$("stats");
+  if(!cache.length){ listEl.innerHTML=`<div class="empty">No one's added yet.<br>Be the first — tap “Add me”.</div>`; statsEl.innerHTML=""; return; }
+  const people=cache.reduce((s,f)=>s+(f.party_size||1),0);
+  const needRide=cache.filter(f=>f.ride_plan==="needs_ride").reduce((s,f)=>s+(f.party_size||1),0);
+  const seats=cache.filter(f=>["has_rental","offering_ride"].includes(f.ride_plan)).reduce((s,f)=>s+(f.seats_available||0),0);
+  const drivers=cache.filter(f=>f.travel_mode==="drive").length;
+  statsEl.innerHTML=`
+    <div class="stat"><div class="n">${people}</div><div class="l">people</div></div>
+    <div class="stat"><div class="n">${cache.length}</div><div class="l">groups</div></div>
+    <div class="stat"><div class="n">${seats}</div><div class="l">open seats</div></div>
+    <div class="stat"><div class="n">${needRide}</div><div class="l">need a ride</div></div>`;
+  $("updatedAt").textContent="Updates live as people add themselves";
+
+  const timed=cache.filter(f=>f.scheduled_arrival).map(f=>({...f,_t:new Date(f.scheduled_arrival).getTime()})).sort((a,b)=>a._t-b._t);
+  const untimed=cache.filter(f=>!f.scheduled_arrival);
+  const WINDOW=90*60*1000; const groups=[]; let cur=null;
+  for(const f of timed){ if(!cur||f._t-cur.start>WINDOW){ cur={start:f._t,items:[f]}; groups.push(cur);} else cur.items.push(f); }
+
+  let html="";
+  for(const g of groups){
+    const seatsG=g.items.filter(f=>["has_rental","offering_ride"].includes(f.ride_plan)).reduce((s,f)=>s+(f.seats_available||0),0);
+    const needG=g.items.filter(f=>f.ride_plan==="needs_ride").reduce((s,f)=>s+(f.party_size||1),0);
+    const first=g.items[0], last=g.items[g.items.length-1];
+    const span=first._t===last._t?fmtHM(first.scheduled_arrival):`${fmtHM(first.scheduled_arrival)}–${fmtHM(last.scheduled_arrival)}`;
+    const net=needG>0?(seatsG>=needG?`<span class="net ok">${seatsG} seats · ${needG} need ✓</span>`:`<span class="net short">need ${needG}, have ${seatsG}</span>`):(seatsG?`<span class="net ok">${seatsG} open seats</span>`:"");
+    html+=`<div class="card"><div class="window-head"><span class="t">🕘 ${fmtDay(first.scheduled_arrival)} · ${span}</span> ${net}</div>`;
+    for(const f of g.items) html+=row(f);
+    html+=`</div>`;
+  }
+  if(untimed.length){ html+=`<div class="card"><div class="window-head"><span class="t">🕓 Time still TBD</span></div>`; for(const f of untimed) html+=row(f); html+=`</div>`; }
+  listEl.innerHTML=html;
+}
+function row(f){
+  const t=f.scheduled_arrival?`<div class="hh">${fmtHM(f.scheduled_arrival)}</div><div class="dd">${fmtDay(f.scheduled_arrival)}</div>`:`<div class="hh">—</div><div class="dd">TBD</div>`;
+  const isDrive=f.travel_mode==="drive";
+  const meta = isDrive
+    ? `🚗 Driving in${f.coming_from?` from ${esc(f.coming_from)}`:""}`
+    : `✈️ ${esc(f.airline||"Flight")} ${esc(f.flight_number||"")} → ${esc(f.arrival_airport||"CLT")}`;
+  const tags=[isDrive?`<span class="badge b-mode">Driving</span>`:`<span class="badge b-mode">Flying</span>`, rideBadge(f)];
+  if(f.luggage_count) tags.push(`<span class="badge b-mode">🧳 ${f.luggage_count}</span>`);
+  return `<div class="pers"><div class="ptime">${t}</div>
+    <div class="pmain"><div class="nm">${esc(f.traveler_name)} ${f.party_size>1?`<span class="muted small">(${f.party_size})</span>`:""}</div>
+      <div class="meta">${meta}</div>
+      <div class="tags">${tags.filter(Boolean).join(" ")}</div>
+      ${f.notes?`<div class="small muted" style="margin-top:4px">“${esc(f.notes)}”</div>`:""}</div>
+    <button class="pdel" title="Remove" onclick="delEntry('${f.id}')">✕</button></div>`;
+}
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+load();
+</script>
+</body>
+</html>
