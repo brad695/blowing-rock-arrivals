@@ -8,7 +8,7 @@
   :root{
     --bg:#f4f1ea; --card:#ffffff; --ink:#26303b; --muted:#6b7785;
     --line:#e4ded2; --accent:#2f6f4f; --accent-soft:#e8f0ea;
-    --blue:#2f5d8a; --red:#b4452f; --amber:#b9842f;
+    --blue:#2f5d8a; --red:#b4452f; --amber:#b9842f; --gold:#9a6b1e; --gold-soft:#f7eccd;
     --shadow:0 1px 3px rgba(40,40,40,.08),0 6px 20px rgba(40,40,40,.06);
     color-scheme:light;
   }
@@ -17,18 +17,21 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     line-height:1.45;-webkit-font-smoothing:antialiased}
   .wrap{max-width:760px;margin:0 auto;padding:18px 16px 80px}
-  header.hero{text-align:center;padding:22px 14px 10px}
+  header.hero{text-align:center;padding:20px 14px 8px}
   header.hero .mtn{font-size:30px}
   header.hero h1{margin:.2em 0 .1em;font-size:1.5rem;font-weight:700}
   header.hero p{margin:.2em 0;color:var(--muted);font-size:.95rem}
   .pill{display:inline-block;background:var(--accent-soft);color:var(--accent);
     border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:600;margin-top:6px}
-  .tabs{display:flex;gap:6px;background:#ece7dc;border-radius:12px;padding:5px;margin:18px 0}
-  .tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;
-    font-size:.95rem;font-weight:600;color:var(--muted);cursor:pointer}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#ece7dc;border-radius:12px;padding:5px;margin:16px 0}
+  .tabs button{border:0;background:transparent;padding:9px 3px;border-radius:9px;
+    font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer;line-height:1.2}
+  .tabs button .ic{display:block;font-size:1.1rem;margin-bottom:1px}
   .tabs button.active{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
     box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+  .card h3{margin:0 0 4px;font-size:1.02rem}
+  .card .sub{color:var(--muted);font-size:.85rem;margin:0 0 12px}
   label{display:block;font-size:.83rem;font-weight:600;color:var(--muted);margin:12px 0 4px}
   input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);
     border-radius:10px;font-size:1rem;background:#fdfcf9;color:var(--ink);font-family:inherit}
@@ -37,15 +40,17 @@
   .btn{display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:10px;
     padding:13px 16px;font-size:1rem;font-weight:600;cursor:pointer;background:var(--accent);color:#fff;width:100%}
   .btn:active{transform:translateY(1px)}
-  .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);width:auto;padding:7px 12px;font-size:.85rem}
+  .btn.sm{padding:8px 12px;font-size:.85rem;width:auto}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);width:auto;padding:7px 12px;font-size:.85rem}
+  .btn.gray{background:#eef1ee;color:var(--accent)}
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
   .seg label{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:13px;
     border:1px solid var(--line);border-radius:10px;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer}
   .seg input{display:none}
   .seg label.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
-  .ride-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .ride-opts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
   .ride-opts label{display:flex;align-items:center;gap:8px;margin:0;padding:11px 12px;
-    border:1px solid var(--line);border-radius:10px;font-size:.88rem;font-weight:500;color:var(--ink);cursor:pointer}
+    border:1px solid var(--line);border-radius:10px;font-size:.92rem;font-weight:500;color:var(--ink);cursor:pointer}
   .ride-opts input{width:auto}
   .ride-opts label.sel{border-color:var(--accent);background:var(--accent-soft)}
   .daybtns{display:flex;gap:8px;margin-top:6px}
@@ -56,8 +61,10 @@
   .badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.74rem;font-weight:600}
   .b-car{background:#e8f0ea;color:var(--accent)}
   .b-need{background:#fbeee9;color:var(--red)}
-  .b-offer{background:#eaf1f7;color:var(--blue)}
   .b-mode{background:#f1ede4;color:var(--amber)}
+  .b-eat{background:#fbeee9;color:var(--red)}
+  .b-do{background:#eaf1f7;color:var(--blue)}
+  .b-other{background:#f1ede4;color:var(--amber)}
   .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
   .stat{flex:1;min-width:108px;background:var(--card);border:1px solid var(--line);
     border-radius:12px;padding:12px;text-align:center;box-shadow:var(--shadow)}
@@ -66,8 +73,8 @@
   .window-head .t{font-weight:700;font-size:1.02rem}
   .window-head .net{font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:999px}
   .net.ok{background:#e8f0ea;color:var(--accent)} .net.short{background:#fbeee9;color:var(--red)}
-  .pers{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
-  .pers:first-child{border-top:0}
+  .pers,.evt{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .pers:first-child,.evt:first-child{border-top:0}
   .ptime{min-width:78px;text-align:center}
   .ptime .hh{font-size:1.1rem;font-weight:700;line-height:1.1}
   .ptime .dd{font-size:.68rem;color:var(--muted)}
@@ -76,9 +83,24 @@
   .pmain .meta{font-size:.85rem;color:var(--muted)}
   .pmain .tags{margin-top:5px;display:flex;gap:6px;flex-wrap:wrap}
   .pdel{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:2px 6px}
-  .empty{text-align:center;color:var(--muted);padding:30px 10px}
+  .empty{text-align:center;color:var(--muted);padding:24px 10px}
   .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
   .hide{display:none}
+  .dayhdr{display:flex;align-items:baseline;gap:8px}
+  .dayhdr .dw{font-weight:700;font-size:1.05rem}
+  .dayhdr .dt{color:var(--muted);font-size:.9rem}
+  .card.bday{border-color:#e7cf94;background:linear-gradient(180deg,#fffdf7,#fbf3df)}
+  .bday-tag{display:inline-block;background:var(--gold-soft);color:var(--gold);font-weight:700;
+    border-radius:999px;padding:2px 10px;font-size:.8rem;margin-left:auto}
+  .etime{min-width:64px;font-weight:700;font-size:.9rem;color:var(--ink)}
+  .etime.none{color:var(--muted);font-weight:600}
+  .emain{flex:1;min-width:0}.emain .et{font-weight:600}
+  .sched{margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:10px;background:#faf8f3}
+  .idea{padding:13px 0;border-top:1px solid var(--line)}
+  .idea:first-child{border-top:0}
+  .idea .top{display:flex;gap:10px;align-items:flex-start}
+  .idea .it{font-weight:700}
+  .idea.done{opacity:.7}
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;
     padding:11px 18px;border-radius:10px;font-size:.9rem;box-shadow:var(--shadow);opacity:0;
     pointer-events:none;transition:opacity .25s;z-index:50;max-width:90%}
@@ -90,16 +112,17 @@
   <header class="hero">
     <div class="mtn">🏔️</div>
     <h1>Blowing Rock Family Vacation</h1>
-    <p>Who's arriving when · Aug 14–15</p>
-    <span class="pill">Add yourself so we can plan rides &amp; carpools</span>
+    <p>Aug 15–22 · 🎂 Papa's 90th on Aug 20</p>
   </header>
 
   <div class="tabs">
-    <button id="tab-add" class="active" onclick="showTab('add')">➕ Add me</button>
-    <button id="tab-list" onclick="showTab('list')">👨‍👩‍👧‍👦 Everyone</button>
+    <button id="tab-add" class="active" onclick="showTab('add')"><span class="ic">➕</span>Add me</button>
+    <button id="tab-list" onclick="showTab('list')"><span class="ic">🛬</span>Arrivals</button>
+    <button id="tab-cal" onclick="showTab('cal')"><span class="ic">📅</span>Calendar</button>
+    <button id="tab-ideas" onclick="showTab('ideas')"><span class="ic">💡</span>Ideas</button>
   </div>
 
-  <!-- ADD -->
+  <!-- ADD ME -->
   <section id="view-add">
     <div class="card">
       <label>Your name</label>
@@ -113,7 +136,6 @@
         <label><input type="radio" name="mode" value="drive" /> 🚗 Driving</label>
       </div>
 
-      <!-- FLY fields -->
       <div id="flyFields">
         <label>Arriving at airport</label>
         <select id="f-airport">
@@ -129,7 +151,6 @@
         </div>
       </div>
 
-      <!-- DRIVE fields -->
       <div id="driveFields" class="hide">
         <label>Driving from (optional)</label>
         <input id="f-from" placeholder="e.g. Atlanta, GA" />
@@ -150,8 +171,7 @@
       <h3 style="margin:0 0 4px;font-size:1.02rem">🚗 Rides to the house</h3>
       <p class="muted small" style="margin:0 0 6px">It's ~2 hrs from Charlotte. Let's see who can carry whom.</p>
       <div class="ride-opts" id="rideOpts">
-        <label><input type="radio" name="ride" value="has_rental" /> 🚗 I'll have a car</label>
-        <label><input type="radio" name="ride" value="offering_ride" /> 🤝 I can give rides</label>
+        <label><input type="radio" name="ride" value="can_drive" /> 🚗 I can drive others — set how many seats below</label>
         <label><input type="radio" name="ride" value="needs_ride" /> 🙋 I need a ride</label>
         <label><input type="radio" name="ride" value="undecided" checked /> 🤔 Not sure yet</label>
       </div>
@@ -172,11 +192,65 @@
     <button class="btn" id="saveBtn" onclick="saveEntry()">Save</button>
   </section>
 
-  <!-- LIST -->
+  <!-- ARRIVALS -->
   <section id="view-list" class="hide">
     <div class="stats" id="stats"></div>
     <div class="toolbar"><span class="small muted" id="updatedAt"></span></div>
     <div id="list"></div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section id="view-cal" class="hide">
+    <div class="card">
+      <h3>➕ Add a plan</h3>
+      <p class="sub">A meal, an outing, anything. Pick the day.</p>
+      <div class="row">
+        <div>
+          <label>Day</label>
+          <select id="c-day"></select>
+        </div>
+        <div>
+          <label>Time (optional)</label>
+          <input id="c-time" type="time" />
+        </div>
+      </div>
+      <label>What is it?</label>
+      <input id="c-title" placeholder="e.g. Dinner at Gamekeeper" />
+      <label>Type</label>
+      <select id="c-cat">
+        <option value="eat">🍽️ Eat</option>
+        <option value="do">🗺️ Do / go</option>
+        <option value="other">📌 Other</option>
+      </select>
+      <label>Your name (optional)</label>
+      <input id="c-by" placeholder="Who's adding this" />
+      <label>Notes (optional)</label>
+      <textarea id="c-notes" rows="2" placeholder="Reservation time, address, etc."></textarea>
+      <button class="btn" style="margin-top:14px" id="cAddBtn" onclick="addEvent()">Add to calendar</button>
+    </div>
+    <div id="calendar"></div>
+  </section>
+
+  <!-- IDEAS -->
+  <section id="view-ideas" class="hide">
+    <div class="card">
+      <h3>💡 Drop an idea</h3>
+      <p class="sub">Somewhere to eat or something to do. We'll move the good ones onto the calendar.</p>
+      <label>The idea</label>
+      <input id="i-title" placeholder="e.g. Hike to Hebron Falls" />
+      <label>Type</label>
+      <select id="i-cat">
+        <option value="do">🗺️ Do / go</option>
+        <option value="eat">🍽️ Eat</option>
+        <option value="other">📌 Other</option>
+      </select>
+      <label>Your name (optional)</label>
+      <input id="i-by" placeholder="Who's suggesting" />
+      <label>Notes (optional)</label>
+      <textarea id="i-notes" rows="2" placeholder="Why, when's best, links, etc."></textarea>
+      <button class="btn" style="margin-top:14px" id="iAddBtn" onclick="addIdea()">Add idea</button>
+    </div>
+    <div id="ideas"></div>
   </section>
 </div>
 
@@ -187,143 +261,259 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const SUPABASE_URL = "https://vdvtrevhqalmjwhjhjug.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LnlevWReed7K8cFk_f_Mxg_UywktQ5_";
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
-let cache = [];
+
+const WEEK = [
+  {d:"2026-08-15",dw:"Saturday",lb:"Aug 15"},
+  {d:"2026-08-16",dw:"Sunday",lb:"Aug 16"},
+  {d:"2026-08-17",dw:"Monday",lb:"Aug 17"},
+  {d:"2026-08-18",dw:"Tuesday",lb:"Aug 18"},
+  {d:"2026-08-19",dw:"Wednesday",lb:"Aug 19"},
+  {d:"2026-08-20",dw:"Thursday",lb:"Aug 20",bday:"🎂 Papa's 90th"},
+  {d:"2026-08-21",dw:"Friday",lb:"Aug 21"},
+  {d:"2026-08-22",dw:"Saturday",lb:"Aug 22"},
+];
+const CAT = {eat:{e:"🍽️",l:"Eat",c:"b-eat"},do:{e:"🗺️",l:"Do",c:"b-do"},other:{e:"📌",l:"Other",c:"b-other"}};
+
+let flights=[], events=[], ideas=[];
 
 const $ = (id)=>document.getElementById(id);
 function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2600); }
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function fmtHM(iso){ if(!iso) return null; const d=new Date(iso); if(isNaN(d)) return null;
   return d.toLocaleString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"}); }
 function fmtDay(iso){ const d=new Date(iso);
   return d.toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric"}); }
-function clock(t){ // "14:30" -> "2:30 PM"
-  if(!t) return ""; const m=t.match(/^(\d{1,2}):(\d{2})/); if(!m) return ""; let h=+m[1]; const ap=h>=12?"PM":"AM"; h=h%12||12; return `${h}:${m[2]} ${ap}`; }
+function clock(t){ if(!t) return ""; const m=t.match(/^(\d{1,2}):(\d{2})/); if(!m) return ""; let h=+m[1]; const ap=h>=12?"PM":"AM"; h=h%12||12; return `${h}:${m[2]} ${ap}`; }
 
 window.showTab=(t)=>{
-  $("tab-add").classList.toggle("active",t==="add");
-  $("tab-list").classList.toggle("active",t==="list");
-  $("view-add").classList.toggle("hide",t!=="add");
-  $("view-list").classList.toggle("hide",t!=="list");
-  if(t==="list") render();
+  for(const [k,v] of [["add","add"],["list","list"],["cal","cal"],["ideas","ideas"]]){
+    $("tab-"+k).classList.toggle("active",k===t);
+    $("view-"+v).classList.toggle("hide",v!==t);
+  }
+  if(t==="list") renderArrivals();
+  if(t==="cal") renderCalendar();
+  if(t==="ideas") renderIdeas();
 };
 
-// mode toggle
+// ---- Add-me form behavior ----
 $("modeSeg").addEventListener("change",()=>{
-  const m=$("modeSeg").querySelector("input:checked").value;
+  const m=$("modeSeg").querySelector("input:checked").value, driving=m==="drive";
   $("modeSeg").querySelectorAll("label").forEach(l=>l.classList.toggle("sel",l.querySelector("input").checked));
-  const driving=m==="drive";
   $("flyFields").classList.toggle("hide",driving);
   $("driveFields").classList.toggle("hide",!driving);
   $("dateLbl").textContent = driving?"Arrival date (driving in)":"Arrival date";
   $("timeLbl").innerHTML = driving?'Estimated arrival at the house <span class="muted small">(rough is fine)</span>':'Arrival time <span class="muted small">(your best estimate is fine)</span>';
 });
-
-// date quick buttons
 $("dayBtns").addEventListener("click",(e)=>{ const b=e.target.closest("button"); if(!b) return;
   $("f-date").value=b.dataset.d; $("dayBtns").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
 $("f-date").addEventListener("change",()=>{ $("dayBtns").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x.dataset.d===$("f-date").value)); });
-
-// ride styling + seats
 const rideOpts=$("rideOpts");
 rideOpts.addEventListener("change",()=>{
   const v=rideOpts.querySelector("input:checked").value;
   rideOpts.querySelectorAll("label").forEach(l=>l.classList.toggle("sel",l.querySelector("input").checked));
-  $("seatsRow").style.display=(v==="offering_ride"||v==="has_rental")?"flex":"none";
+  $("seatsRow").style.display=(v==="can_drive")?"flex":"none";
 });
 
 window.saveEntry = async ()=>{
-  const name=$("f-name").value.trim();
-  const date=$("f-date").value;
-  const time=$("f-time").value;
+  const name=$("f-name").value.trim(), date=$("f-date").value, time=$("f-time").value;
   const mode=$("modeSeg").querySelector("input:checked").value;
   if(!name){ toast("Please add your name"); return; }
   if(!date){ toast("Please pick your arrival date"); return; }
   const ride=rideOpts.querySelector("input:checked").value;
-  // build a sortable Eastern timestamp from date + time (Aug = EDT -04:00)
   const ts = time ? `${date}T${time}:00-04:00` : null;
-  const rec={
-    traveler_name:name, party_size:parseInt($("f-party").value)||1,
-    travel_mode:mode,
+  const rec={ traveler_name:name, party_size:parseInt($("f-party").value)||1, travel_mode:mode,
     coming_from: mode==="drive" ? ($("f-from").value.trim()||null) : null,
     airline: mode==="fly" ? ($("f-airline").value.trim()||null) : null,
     flight_number: mode==="fly" ? ($("f-flight").value.trim().toUpperCase()||null) : null,
-    flight_date:date,
-    arrival_airport: mode==="fly" ? $("f-airport").value : "Driving in",
-    scheduled_arrival: ts, estimated_arrival: ts,
-    arrival_time_text: time ? clock(time) : null,
+    flight_date:date, arrival_airport: mode==="fly" ? $("f-airport").value : "Driving in",
+    scheduled_arrival: ts, estimated_arrival: ts, arrival_time_text: time ? clock(time) : null,
     ride_plan:ride, seats_available:parseInt($("f-seats").value)||0,
-    luggage_count:parseInt($("f-bags").value)||0, notes:$("f-notes").value.trim()||null,
-  };
+    luggage_count:parseInt($("f-bags").value)||0, notes:$("f-notes").value.trim()||null };
   const btn=$("saveBtn"); btn.disabled=true; btn.textContent="Saving…";
   const { error }=await sb.from("flights").insert(rec);
   btn.disabled=false; btn.textContent="Save";
   if(error){ toast("Save failed: "+error.message); return; }
   ["f-name","f-airline","f-flight","f-from","f-notes"].forEach(i=>$(i).value="");
   $("f-party").value=1; $("f-seats").value=0; $("f-bags").value=0; $("f-time").value="";
-  toast("Saved! 🎉");
-  showTab("list");
+  toast("Saved! 🎉"); showTab("list");
 };
 
-async function load(){ const { data, error }=await sb.from("flights").select("*"); if(error){ console.error(error); return; } cache=data||[]; render(); }
-sb.channel("flights-rt").on("postgres_changes",{event:"*",schema:"public",table:"flights"},load).subscribe();
+// ---- Calendar add ----
+window.addEvent = async ()=>{
+  const title=$("c-title").value.trim();
+  if(!title){ toast("Add what the plan is"); return; }
+  const rec={ event_date:$("c-day").value, title, category:$("c-cat").value,
+    event_time: $("c-time").value ? clock($("c-time").value) : null,
+    created_by:$("c-by").value.trim()||null, notes:$("c-notes").value.trim()||null };
+  const btn=$("cAddBtn"); btn.disabled=true; btn.textContent="Adding…";
+  const { error }=await sb.from("calendar_events").insert(rec);
+  btn.disabled=false; btn.textContent="Add to calendar";
+  if(error){ toast("Couldn't add: "+error.message); return; }
+  ["c-title","c-by","c-notes"].forEach(i=>$(i).value=""); $("c-time").value="";
+  toast("Added to the calendar 📅");
+};
 
+// ---- Ideas ----
+window.addIdea = async ()=>{
+  const title=$("i-title").value.trim();
+  if(!title){ toast("Add your idea first"); return; }
+  const rec={ title, category:$("i-cat").value, created_by:$("i-by").value.trim()||null, notes:$("i-notes").value.trim()||null };
+  const btn=$("iAddBtn"); btn.disabled=true; btn.textContent="Adding…";
+  const { error }=await sb.from("ideas").insert(rec);
+  btn.disabled=false; btn.textContent="Add idea";
+  if(error){ toast("Couldn't add: "+error.message); return; }
+  ["i-title","i-by","i-notes"].forEach(i=>$(i).value="");
+  toast("Idea added 💡");
+};
+window.toggleSched = (id)=>{ const el=$("sched-"+id); if(el) el.classList.toggle("hide"); };
+window.scheduleIdea = async (id)=>{
+  const idea=ideas.find(x=>x.id===id); if(!idea) return;
+  const day=$("sd-"+id).value, time=$("st-"+id).value;
+  const { error:e1 }=await sb.from("calendar_events").insert({
+    event_date:day, title:idea.title, category:idea.category,
+    event_time: time?clock(time):null, created_by:idea.created_by, notes:idea.notes, from_idea:idea.id });
+  if(e1){ toast("Couldn't schedule: "+e1.message); return; }
+  await sb.from("ideas").update({status:"scheduled",scheduled_date:day}).eq("id",id);
+  toast("Moved to the calendar 📅");
+};
+window.delIdea = async (id)=>{ if(!confirm("Remove this idea?")) return; await sb.from("ideas").delete().eq("id",id); };
+window.delEvent = async (id)=>{ if(!confirm("Remove this plan?")) return; await sb.from("calendar_events").delete().eq("id",id); };
 window.delEntry = async (id)=>{ if(!confirm("Remove this entry?")) return; const { error }=await sb.from("flights").delete().eq("id",id); if(error) toast("Couldn't remove: "+error.message); };
 
+// ---- Loaders + realtime ----
+async function loadAll(){
+  const [f,e,i] = await Promise.all([
+    sb.from("flights").select("*"),
+    sb.from("calendar_events").select("*"),
+    sb.from("ideas").select("*"),
+  ]);
+  flights=f.data||[]; events=e.data||[]; ideas=i.data||[];
+  renderArrivals(); renderCalendar(); renderIdeas();
+}
+sb.channel("rt")
+  .on("postgres_changes",{event:"*",schema:"public",table:"flights"},loadAll)
+  .on("postgres_changes",{event:"*",schema:"public",table:"calendar_events"},loadAll)
+  .on("postgres_changes",{event:"*",schema:"public",table:"ideas"},loadAll)
+  .subscribe();
+
+// ---- Render: arrivals ----
 function rideBadge(f){
-  if(f.ride_plan==="has_rental") return `<span class="badge b-car">🚗 Has a car${f.seats_available?` · ${f.seats_available} seats`:""}</span>`;
-  if(f.ride_plan==="offering_ride") return `<span class="badge b-offer">🤝 Can give rides${f.seats_available?` · ${f.seats_available} seats`:""}</span>`;
+  const isDrive = f.ride_plan==="can_drive" || f.ride_plan==="has_rental" || f.ride_plan==="offering_ride";
+  if(isDrive) return `<span class="badge b-car">🚗 Can drive${f.seats_available?` · ${f.seats_available} seats`:""}</span>`;
   if(f.ride_plan==="needs_ride") return `<span class="badge b-need">🙋 Needs a ride</span>`;
   return "";
 }
-function render(){
+function renderArrivals(){
   const listEl=$("list"), statsEl=$("stats");
-  if(!cache.length){ listEl.innerHTML=`<div class="empty">No one's added yet.<br>Be the first — tap “Add me”.</div>`; statsEl.innerHTML=""; return; }
-  const people=cache.reduce((s,f)=>s+(f.party_size||1),0);
-  const needRide=cache.filter(f=>f.ride_plan==="needs_ride").reduce((s,f)=>s+(f.party_size||1),0);
-  const seats=cache.filter(f=>["has_rental","offering_ride"].includes(f.ride_plan)).reduce((s,f)=>s+(f.seats_available||0),0);
-  const drivers=cache.filter(f=>f.travel_mode==="drive").length;
+  if(!flights.length){ listEl.innerHTML=`<div class="empty">No one's added yet.<br>Be the first — tap “Add me”.</div>`; statsEl.innerHTML=""; return; }
+  const people=flights.reduce((s,f)=>s+(f.party_size||1),0);
+  const needRide=flights.filter(f=>f.ride_plan==="needs_ride").reduce((s,f)=>s+(f.party_size||1),0);
+  const seats=flights.filter(f=>["can_drive","has_rental","offering_ride"].includes(f.ride_plan)).reduce((s,f)=>s+(f.seats_available||0),0);
   statsEl.innerHTML=`
     <div class="stat"><div class="n">${people}</div><div class="l">people</div></div>
-    <div class="stat"><div class="n">${cache.length}</div><div class="l">groups</div></div>
+    <div class="stat"><div class="n">${flights.length}</div><div class="l">groups</div></div>
     <div class="stat"><div class="n">${seats}</div><div class="l">open seats</div></div>
     <div class="stat"><div class="n">${needRide}</div><div class="l">need a ride</div></div>`;
   $("updatedAt").textContent="Updates live as people add themselves";
-
-  const timed=cache.filter(f=>f.scheduled_arrival).map(f=>({...f,_t:new Date(f.scheduled_arrival).getTime()})).sort((a,b)=>a._t-b._t);
-  const untimed=cache.filter(f=>!f.scheduled_arrival);
+  const timed=flights.filter(f=>f.scheduled_arrival).map(f=>({...f,_t:new Date(f.scheduled_arrival).getTime()})).sort((a,b)=>a._t-b._t);
+  const untimed=flights.filter(f=>!f.scheduled_arrival);
   const WINDOW=90*60*1000; const groups=[]; let cur=null;
   for(const f of timed){ if(!cur||f._t-cur.start>WINDOW){ cur={start:f._t,items:[f]}; groups.push(cur);} else cur.items.push(f); }
-
   let html="";
   for(const g of groups){
-    const seatsG=g.items.filter(f=>["has_rental","offering_ride"].includes(f.ride_plan)).reduce((s,f)=>s+(f.seats_available||0),0);
+    const seatsG=g.items.filter(f=>["can_drive","has_rental","offering_ride"].includes(f.ride_plan)).reduce((s,f)=>s+(f.seats_available||0),0);
     const needG=g.items.filter(f=>f.ride_plan==="needs_ride").reduce((s,f)=>s+(f.party_size||1),0);
     const first=g.items[0], last=g.items[g.items.length-1];
     const span=first._t===last._t?fmtHM(first.scheduled_arrival):`${fmtHM(first.scheduled_arrival)}–${fmtHM(last.scheduled_arrival)}`;
     const net=needG>0?(seatsG>=needG?`<span class="net ok">${seatsG} seats · ${needG} need ✓</span>`:`<span class="net short">need ${needG}, have ${seatsG}</span>`):(seatsG?`<span class="net ok">${seatsG} open seats</span>`:"");
     html+=`<div class="card"><div class="window-head"><span class="t">🕘 ${fmtDay(first.scheduled_arrival)} · ${span}</span> ${net}</div>`;
-    for(const f of g.items) html+=row(f);
+    for(const f of g.items) html+=arrRow(f);
     html+=`</div>`;
   }
-  if(untimed.length){ html+=`<div class="card"><div class="window-head"><span class="t">🕓 Time still TBD</span></div>`; for(const f of untimed) html+=row(f); html+=`</div>`; }
+  if(untimed.length){ html+=`<div class="card"><div class="window-head"><span class="t">🕓 Time still TBD</span></div>`; for(const f of untimed) html+=arrRow(f); html+=`</div>`; }
   listEl.innerHTML=html;
 }
-function row(f){
+function arrRow(f){
   const t=f.scheduled_arrival?`<div class="hh">${fmtHM(f.scheduled_arrival)}</div><div class="dd">${fmtDay(f.scheduled_arrival)}</div>`:`<div class="hh">—</div><div class="dd">TBD</div>`;
   const isDrive=f.travel_mode==="drive";
-  const meta = isDrive
-    ? `🚗 Driving in${f.coming_from?` from ${esc(f.coming_from)}`:""}`
-    : `✈️ ${esc(f.airline||"Flight")} ${esc(f.flight_number||"")} → ${esc(f.arrival_airport||"CLT")}`;
+  const meta = isDrive ? `🚗 Driving in${f.coming_from?` from ${esc(f.coming_from)}`:""}` : `✈️ ${esc(f.airline||"Flight")} ${esc(f.flight_number||"")} → ${esc(f.arrival_airport||"CLT")}`;
   const tags=[isDrive?`<span class="badge b-mode">Driving</span>`:`<span class="badge b-mode">Flying</span>`, rideBadge(f)];
   if(f.luggage_count) tags.push(`<span class="badge b-mode">🧳 ${f.luggage_count}</span>`);
   return `<div class="pers"><div class="ptime">${t}</div>
     <div class="pmain"><div class="nm">${esc(f.traveler_name)} ${f.party_size>1?`<span class="muted small">(${f.party_size})</span>`:""}</div>
-      <div class="meta">${meta}</div>
-      <div class="tags">${tags.filter(Boolean).join(" ")}</div>
+      <div class="meta">${meta}</div><div class="tags">${tags.filter(Boolean).join(" ")}</div>
       ${f.notes?`<div class="small muted" style="margin-top:4px">“${esc(f.notes)}”</div>`:""}</div>
     <button class="pdel" title="Remove" onclick="delEntry('${f.id}')">✕</button></div>`;
 }
-function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-load();
+
+// ---- Render: calendar ----
+function catBadge(c){ const k=CAT[c]||CAT.other; return `<span class="badge ${k.c}">${k.e} ${k.l}</span>`; }
+function renderCalendar(){
+  const el=$("calendar");
+  let html="";
+  for(const day of WEEK){
+    const evs=events.filter(e=>e.event_date===day.d).sort((a,b)=>(a.event_time||"~").localeCompare(b.event_time||"~"));
+    html+=`<div class="card${day.bday?" bday":""}">
+      <div class="dayhdr"><span class="dw">${day.dw}</span><span class="dt">${day.lb}</span>${day.bday?`<span class="bday-tag">${day.bday}</span>`:""}</div>`;
+    if(!evs.length){ html+=`<div class="empty small" style="padding:14px 6px">Nothing planned yet</div>`; }
+    else { for(const e of evs) html+=evtRow(e); }
+    html+=`</div>`;
+  }
+  el.innerHTML=html;
+}
+function evtRow(e){
+  const time = e.event_time ? `<div class="etime">${esc(e.event_time)}</div>` : `<div class="etime none">—</div>`;
+  return `<div class="evt">${time}
+    <div class="emain"><div class="et">${esc(e.title)} ${catBadge(e.category)}</div>
+      <div class="small muted">${e.created_by?`added by ${esc(e.created_by)}`:""}${e.from_idea?" · from an idea":""}</div>
+      ${e.notes?`<div class="small muted" style="margin-top:3px">${esc(e.notes)}</div>`:""}</div>
+    <button class="pdel" title="Remove" onclick="delEvent('${e.id}')">✕</button></div>`;
+}
+
+// ---- Render: ideas ----
+function dayOptions(sel){ return WEEK.map(d=>`<option value="${d.d}"${d.d===sel?" selected":""}>${d.dw} · ${d.lb}${d.bday?" 🎂":""}</option>`).join(""); }
+function renderIdeas(){
+  const el=$("ideas");
+  if(!ideas.length){ el.innerHTML=`<div class="card"><div class="empty">No ideas yet. Add the first one above 👆</div></div>`; return; }
+  const open=ideas.filter(i=>i.status!=="scheduled").sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  const done=ideas.filter(i=>i.status==="scheduled");
+  let html=`<div class="card">`;
+  if(!open.length) html+=`<div class="empty small" style="padding:14px">All ideas are on the calendar 🎉</div>`;
+  for(const i of open){
+    const dayLabel = WEEK[0].d;
+    html+=`<div class="idea"><div class="top">
+        <div style="flex:1;min-width:0"><div class="it">${esc(i.title)} ${catBadge(i.category)}</div>
+          <div class="small muted">${i.created_by?`by ${esc(i.created_by)}`:""}</div>
+          ${i.notes?`<div class="small muted" style="margin-top:3px">${esc(i.notes)}</div>`:""}</div>
+        <button class="pdel" title="Remove" onclick="delIdea('${i.id}')">✕</button>
+      </div>
+      <div style="margin-top:8px"><button class="btn ghost" onclick="toggleSched('${i.id}')">📅 Move to calendar</button></div>
+      <div id="sched-${i.id}" class="sched hide">
+        <div class="row">
+          <div><label style="margin-top:0">Day</label><select id="sd-${i.id}">${dayOptions(dayLabel)}</select></div>
+          <div><label style="margin-top:0">Time (optional)</label><input id="st-${i.id}" type="time" /></div>
+        </div>
+        <button class="btn sm" style="margin-top:10px;width:100%" onclick="scheduleIdea('${i.id}')">Add to calendar</button>
+      </div>
+    </div>`;
+  }
+  html+=`</div>`;
+  if(done.length){
+    html+=`<div class="card"><div class="window-head"><span class="t">✓ On the calendar</span></div>`;
+    for(const i of done){
+      const wd=WEEK.find(w=>w.d===i.scheduled_date);
+      html+=`<div class="idea done"><div class="top"><div style="flex:1"><div class="it">${esc(i.title)} ${catBadge(i.category)}</div>
+        <div class="small muted">${wd?`${wd.dw} · ${wd.lb}`:"scheduled"}</div></div>
+        <button class="pdel" title="Remove" onclick="delIdea('${i.id}')">✕</button></div></div>`;
+    }
+    html+=`</div>`;
+  }
+  el.innerHTML=html;
+}
+
+// ---- init ----
+$("c-day").innerHTML = dayOptions("2026-08-20");
+loadAll();
 </script>
 </body>
 </html>
